@@ -1,0 +1,134 @@
+# TUI Component System
+
+> Wiki mirror of [`docs/tui-components.md`](https://github.com/goatherdai/yaah/blob/main/docs/tui-components.md) — the repository file is the source of truth.
+
+How the yaah TUI (`internal/tui/`, tview-based) composes its visual elements
+through focused component packages, all styled from the shared theme.
+
+## Layout
+
+The app is a `Pages → Flex` hierarchy owned by the `App` struct in
+`internal/tui/app.go`:
+
+```
+┌──────────────────────────────────────────────┐
+│ Header (banner only)                         │
+├───────────────────────────┬──────────────────┤
+│ Prompt echo (sticky)      │ Info pane        │
+│ Conversation              │ (session, context│
+│ (messages / tool blocks / │  MCP, config)    │
+│  reasoning)               ├──────────────────┤
+│                           │ Subagents (while │
+│                           │  active)         │
+│                           ├──────────────────┤
+│                           │ Todo sidebar     │
+├───────────────────────────┴──────────────────┤
+│ Activity line (spinner + state label)        │
+├──────────────────────────────────────────────┤
+│ Prompt input (bordered TextArea, pink border)│
+└──────────────────────────────────────────────┘
+```
+
+Sub-agents are rendered **only** in the dedicated Subagents pane; the
+conversation pane does not show sub-agent rows. The pane is collapsed when no
+sub-agent is running.
+
+The bottom two rows are **dedicated**:
+
+- **Activity line** (1 row): `tvxwidgets.Spinner` + state label. Always present;
+  collapsed to blank when idle. Animation driven by a 100ms ticker goroutine.
+- **Prompt input** (3 content rows, growing to 5 total rows): bordered
+  `TextArea` with pink border that switches to a double border on focus. It
+  grows as the prompt wraps, then scrolls. Placeholder includes the `❯` glyph.
+
+The **prompt echo** is a `TextView` pinned at the top of the messages column
+showing the current user prompt so it never scrolls away; it grows from 1 to at
+most 3 rows.
+
+## Activity state machine
+
+The activity line (`components/activity`) tracks the agent's current phase
+through 9 states with a depth-1 restore stack for overlay states:
+
+| State | Trigger | Label |
+|---|---|---|
+| `Idle` | DoneEvent, error, abort, stop | *(blank)* |
+| `Thinking` | OnSubmit (turn start) | Thinking… |
+| `Reasoning` | ThinkingEvent | Reasoning + preview |
+| `Responding` | First TokenDelta | Responding |
+| `Tool` | ToolStartEvent | Running \<name\>… |
+| `SubAgent` | SubAgentStartEvent | Sub-agent \<role\> ×N |
+| `Compacting` | CompactionStartedEvent | Compacting 12.3K→4.0K |
+| `Approving` | Approval/Continue modal | Awaiting approval… |
+| `Asking` | Question modal | Awaiting input… |
+
+Overlay states (Tool, SubAgent, Compacting, Approving, Asking) snapshot the
+previous state and restore it when the overlay ends. The spinner animates
+continuously during any non-Idle state; during Compacting it is replaced by
+a `tvxwidgets.ActivityModeGauge`.
+
+## Error dialog
+
+Errors from `control.Error` and `DoneEvent.Error` are displayed using
+`tvxwidgets.MessageDialog` (the `ErrorDailog` variant — note upstream
+misspelling). The dialog auto-centers, caps at 30 lines / 1200 chars, and
+restores focus to the input on dismiss. Only `control.Error` also appends a
+durable conversation-log line; `DoneEvent.Error` is dialog-only.
+
+## Component packages
+
+| Package | Responsibility |
+|---|---|
+| `components/activity` | Activity line: state machine, spinner/gauge, label rendering |
+| `components/errdialog` | Error dialog using tvxwidgets.MessageDialog |
+| `components/messages` | Conversation view composition; delegates to the block components |
+| `components/toolblock` | Collapsible tool-call card: header summary, duration, result body |
+| `components/reasoning` | Collapsible thinking/reasoning block with lolcat styling |
+| `components/subagent` | Sub-agent lifecycle state: role, task, elapsed time, spinner frame |
+| `components/approval` | Modal for dangerous-tool approval requests |
+| `components/question` | Modal for `question` tool prompts with selectable options |
+| `components/command` | Colon-command parser + Ctrl+P command palette |
+| `components/modal` | Shared modal wrapper for consistent sizing/centering |
+| `components/modelpicker` | Live-filtered provider/model picker |
+| `components/agentpicker` | Persona picker modal: one entry per primary-capable persona with its description; the driver switches the session's persona |
+| `components/help` | Keybinding reference overlay |
+| `components/banner` | Figlet+lolcat banner rendering |
+| `components/infopane` | Info pane container; embeds the session, context, and MCP sections and renders usage/sub-agents/embedding/middleware inline. Background jobs render in a separate right-pane item. |
+| `components/sessioninfo` | Agent provider/model/version/status section |
+| `components/contextinfo` | Context window usage section; "used" is the cache-inclusive provider prompt (`LastPromptTokensInclusive`), not the uncached input |
+| `components/mcpinfo` | Connected MCP servers section |
+| `components/backgroundjobs` | Running sub-agents in the Subagents pane, with animated spinners |
+| `components/todo` | Todo list sidebar |
+| `components/input` | Prompt input (bordered TextArea with pink border) |
+| `colors` | Theme tokens (single source of truth: `colors/theme.go`) |
+| `lolcat` | Rainbow color tags for banner/reasoning |
+
+## Event flow
+
+Agent events arrive on one goroutine via the broker forwarder
+(`proxy.go` implements `agent.View`). Streaming token deltas bypass the queue
+(direct write to a mutex-guarded pending buffer) and are flushed on
+`FlushEvent` and at done/tool/compaction boundaries; every other mutation is
+funneled through an ordered event queue onto the tview main goroutine
+(`QueueUpdate` / `QueueUpdateDraw`). Refresh work is coalesced and instrumented
+(`tui.refresh.*` spans, `yaah.tui.*` metrics).
+
+The activity line is updated via `setActivity` / `restoreActivity` helpers
+called from `proxy.go` (agent events) and `control.go` (control messages).
+The 100ms animation ticker uses the droppable non-critical queue path — dropped
+ticks only stutter the animation, never block. The same tick advances the
+Subagents pane's per-agent spinner frames and repaints the pane while agents
+are active. Background sub-agents that finish between turns are delivered
+through a session-scoped hook, so their pane rows clear even after the loop's
+broker hooks have been removed.
+
+## Conventions
+
+- Components are plain structs wrapping tview primitives; no global state.
+- All colors come from `colors/theme.go` tokens — never hardcode hex values.
+- One file per concern inside each package.
+- Tests live next to the code (`*_test.go`), using tview's test screen.
+- Visibility is toggled via `Flex.ResizeItem(p, 0, 0)` — tview v0.42.0 has
+  no `Box.Show/Hide`.
+- tvxwidgets spinner/gauge are not focusable — never pass `focus=true` in
+  `Flex.AddItem` or `Grid.AddItem` for them.
