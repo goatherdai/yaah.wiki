@@ -62,7 +62,7 @@ are additive.
 A role is a markdown file with YAML frontmatter. The filename (minus `.md`)
 is the role name; `name:` is the display persona. The frontmatter has a
 published JSON schema,
-[`docs/schemas/rolefile-frontmatter.schema.json`](https://github.com/goatherdai/yaah/blob/main/schemas/rolefile-frontmatter.schema.json)
+[`docs/schemas/rolefile-frontmatter.schema.json`](https://github.com/goatherdai/yaah/blob/main/docs/schemas/rolefile-frontmatter.schema.json)
 (the same document lives in the code as `rolefile.SchemaJSON`) — tests
 pin its property set to the parser's frontmatter fields, so it cannot
 drift from what yaah actually reads. Editors and second implementations

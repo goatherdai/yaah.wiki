@@ -272,8 +272,8 @@ gofmt -l .          # must be empty
 go run honnef.co/go/tools/cmd/staticcheck@latest ./...
 ```
 
-See [CONTRIBUTING.md](https://github.com/goatherdai/yaah/blob/main/docs/CONTRIBUTING.md) for the PR process and
-[AGENTS.md](https://github.com/goatherdai/yaah/blob/main/docs/AGENTS.md) for the repository layout and conventions.
+See [CONTRIBUTING.md](https://github.com/goatherdai/yaah/blob/main/CONTRIBUTING.md) for the PR process and
+[AGENTS.md](https://github.com/goatherdai/yaah/blob/main/AGENTS.md) for the repository layout and conventions.
 
 ## License
 
