@@ -1,4 +1,4 @@
-# Decision: wait/watch predicate shape
+# Wake Predicate Schema Decision
 
 > Wiki mirror of [`docs/wake-predicate-schema-decision.md`](https://github.com/goatherdai/yaah/blob/main/docs/wake-predicate-schema-decision.md) — the repository file is the source of truth.
 

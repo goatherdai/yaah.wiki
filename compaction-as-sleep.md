@@ -1,4 +1,4 @@
-# Compaction and Consolidation — Expanded Design Note
+# Compaction as Sleep
 
 > Wiki mirror of [`docs/compaction-as-sleep.md`](https://github.com/goatherdai/yaah/blob/main/docs/compaction-as-sleep.md) — the repository file is the source of truth.
 

@@ -1,4 +1,4 @@
-# Decision: preventive dispatch path claims
+# Conflict Prevention Decision
 
 > Wiki mirror of [`docs/conflict-prevention-decision.md`](https://github.com/goatherdai/yaah/blob/main/docs/conflict-prevention-decision.md) — the repository file is the source of truth.
 

@@ -1,4 +1,4 @@
-# Prompt Injection Architecture
+# Prompts
 
 > Wiki mirror of [`docs/prompts.md`](https://github.com/goatherdai/yaah/blob/main/docs/prompts.md) — the repository file is the source of truth.
 

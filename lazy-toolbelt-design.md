@@ -1,4 +1,4 @@
-# Lazy toolbelt design (yaah-6mi9.4)
+# Lazy Toolbelt Design
 
 > Wiki mirror of [`docs/lazy-toolbelt-design.md`](https://github.com/goatherdai/yaah/blob/main/docs/lazy-toolbelt-design.md) — the repository file is the source of truth.
 

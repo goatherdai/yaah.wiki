@@ -1,4 +1,4 @@
-# Agent personas
+# Agents
 
 > Wiki mirror of [`docs/agents.md`](https://github.com/goatherdai/yaah/blob/main/docs/agents.md) — the repository file is the source of truth.
 

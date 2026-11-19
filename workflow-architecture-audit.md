@@ -1,4 +1,4 @@
-# Workflow DSL Architecture Audit — `internal/workflow`
+# Workflow Architecture Audit
 
 > Wiki mirror of [`docs/workflow-architecture-audit.md`](https://github.com/goatherdai/yaah/blob/main/docs/workflow-architecture-audit.md) — the repository file is the source of truth.
 

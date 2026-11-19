@@ -1,4 +1,4 @@
-# Shepherd parity: dispatch worlds and framework scope
+# Goatherd Parity
 
 > Wiki mirror of [`docs/goatherd-parity.md`](https://github.com/goatherdai/yaah/blob/main/docs/goatherd-parity.md) — the repository file is the source of truth.
 

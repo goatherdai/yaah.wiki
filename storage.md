@@ -1,4 +1,4 @@
-# Storage model: `state.db` and `trace.db`
+# Storage
 
 > Wiki mirror of [`docs/storage.md`](https://github.com/goatherdai/yaah/blob/main/docs/storage.md) — the repository file is the source of truth.
 

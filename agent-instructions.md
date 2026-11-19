@@ -1,4 +1,4 @@
-# Agent Instructions — the supervision surface
+# Agent Instructions
 
 > Wiki mirror of [`docs/agent-instructions.md`](https://github.com/goatherdai/yaah/blob/main/docs/agent-instructions.md) — the repository file is the source of truth.
 

@@ -1,4 +1,4 @@
-# Architecture Audit — yaah · goatherd-runtime · goatherd-kernel · croft
+# Architecture Audit 2026-11
 
 > Wiki mirror of [`docs/architecture-audit-2026-11.md`](https://github.com/goatherdai/yaah/blob/main/docs/architecture-audit-2026-11.md) — the repository file is the source of truth.
 

@@ -1,4 +1,4 @@
-# yaah Workflow DSL — Detailed Plan
+# Workflow DSL Plan
 
 > Wiki mirror of [`docs/workflow-dsl-plan.md`](https://github.com/goatherdai/yaah/blob/main/docs/workflow-dsl-plan.md) — the repository file is the source of truth.
 

@@ -1,4 +1,4 @@
-# Decision: HTTP predicates run from the yaah process
+# Wake HTTP Isolation Decision
 
 > Wiki mirror of [`docs/wake-http-isolation-decision.md`](https://github.com/goatherdai/yaah/blob/main/docs/wake-http-isolation-decision.md) — the repository file is the source of truth.
 

@@ -1,4 +1,4 @@
-# Isolated workspace live test
+# Isolated Workspace Testing
 
 > Wiki mirror of [`docs/isolated-workspace-testing.md`](https://github.com/goatherdai/yaah/blob/main/docs/isolated-workspace-testing.md) — the repository file is the source of truth.
 

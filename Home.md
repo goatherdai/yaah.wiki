@@ -288,43 +288,43 @@ Every page mirrors a file under [`docs/`](https://github.com/goatherdai/yaah/blo
 
 - [[features|Features]]
 - [[configuration|Configuration]]
-- [[architecture|yaah Architecture]]
+- [[architecture|Architecture]]
 
 ### Sub-agents & roles
 
 - [[sub-agents|Sub-agents]]
-- [[agents|Agent personas]]
-- [[agent-instructions|Agent Instructions — the supervision surface]]
-- [[prompts|Prompt Injection Architecture]]
+- [[agents|Agents]]
+- [[agent-instructions|Agent Instructions]]
+- [[prompts|Prompts]]
 
 ### Workflows
 
 - [[workflows|Workflows]]
-- [[workflow-dsl-plan|yaah Workflow DSL — Detailed Plan]]
+- [[workflow-dsl-plan|Workflow DSL Plan]]
 
 ### Interfaces
 
 - [[web-ui|Web UI]]
-- [[tui-components|TUI Component System]]
-- [[acp|ACP (Agent Client Protocol)]]
+- [[tui-components|TUI Components]]
+- [[acp|ACP]]
 
 ### State & reliability
 
-- [[storage|Storage model: `state.db` and `trace.db]]
-- [[compaction-as-sleep|Compaction and Consolidation — Expanded Design Note]]
-- [[evidence-guard|Evidence guard: live recapture and threshold validation]]
+- [[storage|Storage]]
+- [[compaction-as-sleep|Compaction as Sleep]]
+- [[evidence-guard|Evidence Guard]]
 
 ### Design decisions
 
-- [[lazy-toolbelt-design|Lazy toolbelt design (yaah-6mi9.4)]]
-- [[conflict-prevention-decision|Decision: preventive dispatch path claims]]
-- [[wake-http-isolation-decision|Decision: HTTP predicates run from the yaah process]]
-- [[wake-predicate-schema-decision|Decision: wait/watch predicate shape]]
+- [[lazy-toolbelt-design|Lazy Toolbelt Design]]
+- [[conflict-prevention-decision|Conflict Prevention Decision]]
+- [[wake-http-isolation-decision|Wake HTTP Isolation Decision]]
+- [[wake-predicate-schema-decision|Wake Predicate Schema Decision]]
 
 ### Internals & history
 
 - [[code-organization|Code Organization]]
-- [[goatherd-parity|Shepherd parity: dispatch worlds and framework scope]]
-- [[isolated-workspace-testing|Isolated workspace live test]]
-- [[architecture-audit-2026-11|Architecture Audit — yaah · goatherd-runtime · goatherd-kernel · croft]]
-- [[workflow-architecture-audit|Workflow DSL Architecture Audit — `internal/workflow]]
+- [[goatherd-parity|Goatherd Parity]]
+- [[isolated-workspace-testing|Isolated Workspace Testing]]
+- [[architecture-audit-2026-11|Architecture Audit 2026-11]]
+- [[workflow-architecture-audit|Workflow Architecture Audit]]

@@ -1,4 +1,4 @@
-# yaah Architecture
+# Architecture
 
 > Wiki mirror of [`docs/architecture.md`](https://github.com/goatherdai/yaah/blob/main/docs/architecture.md) — the repository file is the source of truth.
 

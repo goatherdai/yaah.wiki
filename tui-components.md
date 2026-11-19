@@ -1,4 +1,4 @@
-# TUI Component System
+# TUI Components
 
 > Wiki mirror of [`docs/tui-components.md`](https://github.com/goatherdai/yaah/blob/main/docs/tui-components.md) — the repository file is the source of truth.
 

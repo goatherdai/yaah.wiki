@@ -1,4 +1,4 @@
-# Evidence guard: live recapture and threshold validation
+# Evidence Guard
 
 > Wiki mirror of [`docs/evidence-guard.md`](https://github.com/goatherdai/yaah/blob/main/docs/evidence-guard.md) — the repository file is the source of truth.
 

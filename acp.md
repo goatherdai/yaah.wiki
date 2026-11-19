@@ -1,4 +1,4 @@
-# ACP (Agent Client Protocol)
+# ACP
 
 > Wiki mirror of [`docs/acp.md`](https://github.com/goatherdai/yaah/blob/main/docs/acp.md) — the repository file is the source of truth.
 
