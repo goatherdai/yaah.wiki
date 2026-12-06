@@ -251,6 +251,7 @@ yaah version
 | [goatherd-parity.md](goatherd-parity) | Shepherd parity ledger: full scorecard, dispatch worlds, settlement, intentional divergences |
 | [acp.md](acp) | Agent Client Protocol server, methods, and editor integration |
 | [storage.md](storage) | `state.db` / `trace.db` ownership, intentional overlap, fidelity limits, retention |
+| [bleat.md](bleat) | Git-native issue tracking: store layout, CLI, workflows, migration from beads |
 | [sub-agents.md](sub-agents) | Roles, budgets, escalation, quality gates, retained proposals, custom roles |
 | [configuration.md](configuration) | Full `config.yaml` reference: providers, agents, sub-agents, confinement, workspace, supervision, hooks, observability |
 | [features.md](features) | TUI/REPL/web, memory, MCP, tools, approval, workspace containment, tracing |
@@ -301,6 +302,10 @@ Every page mirrors a file under [`docs/`](https://github.com/goatherdai/yaah/blo
 
 - [[workflows|Workflows]]
 - [[workflow-dsl-plan|Workflow DSL Plan]]
+
+### Issue tracking
+
+- [[bleat|bleat — git-native issue tracking]]
 
 ### Interfaces
 
